@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Blitz Sim — танковые бои",
+  "short_name": "Blitz Sim",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#15191d",
+  "theme_color": "#12161b",
+  "icons": [
+    {"src": "/icons/blitz-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/blitz-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

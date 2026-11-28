@@ -1,0 +1,28 @@
+name: blitz-arena-local
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: commander
+      POSTGRES_DB: blitz
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run start-local first}
+    volumes:
+      - garage:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U commander -d blitz"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  game:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://commander:${POSTGRES_PASSWORD}@database:5432/blitz
+      APP_BASE_URL: http://localhost:3000
+      OFFER_SETTINGS_PIN: ${OFFER_SETTINGS_PIN:-}
+volumes:
+  garage:
